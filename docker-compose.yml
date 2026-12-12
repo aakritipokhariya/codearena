@@ -1,0 +1,18 @@
+# Optional: start MySQL with `docker compose up -d`
+# Then use DATABASE_URL=mysql+pymysql://root:password@localhost:3306/codearena
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codearena-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: codearena
+    ports:
+      - "3306:3306"
+    volumes:
+      - codearena_mysql:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  codearena_mysql:
